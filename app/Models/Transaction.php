@@ -30,10 +30,20 @@ class Transaction extends Model
         'currency_id',
         'amount',
         'status',
+        'description',
+        'transaction_date',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'transaction_date' => 'datetime',
+        ];
+    }
 
     public function notifications()
     {
         return $this->hasMany(Notification::class);
     }
 }
+
